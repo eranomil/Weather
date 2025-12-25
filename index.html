@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Professional Weather Forecast</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Leaflet Map -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="animated-bg"></div>
+<div class="weather-effect rain"></div>
+<div class="weather-effect snow"></div>
+<div class="weather-effect clouds"></div>
+
+<div class="container">
+
+    <!-- Header -->
+    <header class="top-bar">
+        <h1>🌤 Weather Forecast</h1>
+        <button id="themeToggle">🌗</button>
+    </header>
+
+    <!-- Search -->
+    <section class="search-top">
+        <input type="text" id="cityInput" placeholder="Search city...">
+        <button onclick="getWeather()">Search</button>
+    </section>
+
+    <!-- Layout -->
+    <div class="layout">
+
+        <!-- Weather Card -->
+        <div class="weather-card" id="weatherCard">
+            <div class="card-main">
+                <div class="card-text">
+                    <h2 id="cityName"></h2>
+                    <p id="description"></p>
+                    <p>🌡 <strong>Temp:</strong> <span id="temperature"></span> °C</p>
+                    <p>💧 <strong>Humidity:</strong> <span id="humidity"></span>%</p>
+                    <p>💨 <strong>Wind:</strong> <span id="wind"></span> m/s</p>
+                </div>
+                <div class="card-icon">
+                    <div class="weather-icon-circle">
+                        <img id="weatherIcon" alt="weather icon">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Forecast Label -->
+            <h3 class="forecast-label">📅 5-Day Forecast</h3>
+
+            <!-- 5-Day Forecast -->
+            <div class="small-forecast" id="forecast"></div>
+        </div>
+
+        <!-- Map Panel -->
+        <aside class="map-panel">
+            <h3>🗺 Live Location Map</h3>
+            <div id="map"></div>
+        </aside>
+
+    </div>
+
+</div>
+
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
